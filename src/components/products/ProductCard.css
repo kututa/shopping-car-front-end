@@ -1,0 +1,131 @@
+.product-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.product-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-card-image {
+    height: 210px;
+    background: #f3f4f6;
+    overflow: hidden;
+}
+
+.product-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-image-placeholder {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.product-card-content {
+    padding: 18px;
+}
+
+.product-card-content h2 {
+    font-size: 17px;
+    color: #111827;
+    margin: 0 0 10px;
+}
+
+.product-description {
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 42px;
+    margin-bottom: 14px;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}
+
+.product-price {
+    color: #2563eb;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.product-stock {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 20px;
+}
+
+.in-stock {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.out-of-stock {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+/* Add to cart section */
+
+.product-card-actions {
+    padding: 0 18px 18px;
+}
+
+.add-to-cart-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.add-to-cart-button:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.add-to-cart-button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+.cart-feedback {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.cart-feedback.success {
+    color: #15803d;
+}
+
+.cart-feedback.error {
+    color: #b91c1c;
+}

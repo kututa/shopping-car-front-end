@@ -1,0 +1,58 @@
+.app-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    flex: 1;
+}
+
+.page-container {
+    width: 100%;
+    min-height: 300px;
+}
+
+.page-container h1 {
+    font-size: 32px;
+    color: #111827;
+    margin-bottom: 16px;
+}
+
+.page-container p {
+    color: #6b7280;
+    line-height: 1.7;
+}
+
+.footer {
+    background: #111827;
+    color: #d1d5db;
+    padding: 24px;
+    text-align: center;
+    margin-top: auto;
+}
+
+.footer-container p {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+/* Shared cart feedback messages */
+
+.cart-feedback {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.cart-feedback.success {
+    color: #15803d;
+}
+
+.cart-feedback.error {
+    color: #b91c1c;
+}

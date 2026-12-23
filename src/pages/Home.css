@@ -1,0 +1,538 @@
+.home-page {
+    --green-900: #0f2a1d;
+    --green-800: #14392a;
+    --orange: #ff6a1a;
+    --orange-dark: #e85a0e;
+    --ink: #111827;
+    --muted: #6b7280;
+    --cream: #faf7f2;
+    --line: #ece7dd;
+    --surface: #ffffff;
+
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--surface);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.home-page *,
+.home-page *::before,
+.home-page *::after {
+    box-sizing: border-box;
+}
+
+.home-page a {
+    text-decoration: none;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--orange);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--orange-dark);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-secondary:hover {
+    border-color: #fff;
+}
+
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.home-page a:focus-visible,
+.home-page button:focus-visible,
+.home-page input:focus-visible {
+    outline: 3px solid rgba(255, 106, 26, 0.45);
+    outline-offset: 3px;
+}
+
+/* ---------- Hero ---------- */
+.hero-section {
+    margin: 1rem;
+    padding: clamp(2.5rem, 7vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.06), transparent 40%),
+        linear-gradient(135deg, var(--green-900), var(--green-800));
+    color: #fff;
+}
+
+.hero-content {
+    max-width: 560px;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.hero-content h1 {
+    margin: 1.25rem 0 1rem;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+}
+
+.hero-accent {
+    color: var(--orange);
+}
+
+.hero-subtitle {
+    margin: 0 0 2rem;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.6;
+    color: #d1d5db;
+    max-width: 480px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e5e7eb;
+}
+
+.hero-points li::before {
+    content: "✓";
+    margin-right: 0.45rem;
+    color: var(--orange);
+}
+
+/* ---------- Trust bar ---------- */
+.trust-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 0 1rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--cream);
+    border-radius: 14px;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.trust-icon {
+    font-size: 1.4rem;
+}
+
+.trust-item div {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+}
+
+.trust-item span {
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+/* ---------- Sections ---------- */
+.section {
+    padding: 2.5rem 1rem 0;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    margin: 0 0 1.5rem;
+    text-align: center;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    letter-spacing: -0.02em;
+}
+
+.section-title.left {
+    text-align: left;
+    margin: 0;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.view-all {
+    color: var(--orange);
+    font-weight: 600;
+}
+
+/* ---------- Categories ---------- */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--ink);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -12px rgba(15, 42, 29, 0.25);
+}
+
+.category-visual {
+    display: grid;
+    place-items: center;
+    height: 150px;
+    font-size: 3.5rem;
+}
+
+.tone-rose { background: #f7e3dc; }
+.tone-sage { background: #dfe6dc; }
+.tone-sand { background: #efe6d6; }
+.tone-blush { background: #f6e6d8; }
+.tone-slate { background: #dfe3e8; }
+
+.category-card h3 {
+    margin: 0.9rem 0 0.2rem;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.category-link {
+    padding-bottom: 0.9rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+/* ---------- Deal of the day ---------- */
+.deal-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #fff4ec;
+}
+
+.deal-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.eyebrow {
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--orange);
+}
+
+.deal-copy h2 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.deal-copy p {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+}
+
+.deal-copy .btn-primary {
+    align-self: flex-start;
+}
+
+.deal-product {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--surface);
+}
+
+.deal-image {
+    display: grid;
+    place-items: center;
+    flex: 0 0 140px;
+    height: 160px;
+    border-radius: 14px;
+    background: #f3f4f6;
+    font-size: 4.5rem;
+}
+
+.deal-info h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.deal-sub {
+    margin: 0.25rem 0 0.75rem !important;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.deal-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+}
+
+.price-now {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--orange);
+}
+
+.price-was {
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.stock-label {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.stock-bar {
+    height: 6px;
+    margin: 0.4rem 0 0.9rem;
+    border-radius: 999px;
+    background: #f3e3d6;
+    overflow: hidden;
+}
+
+.stock-bar span {
+    display: block;
+    height: 100%;
+    background: var(--orange);
+}
+
+.countdown {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.countdown div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 48px;
+    padding: 0.4rem 0.5rem;
+    border-radius: 8px;
+    background: #f3f4f6;
+}
+
+.countdown strong {
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown small {
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+/* ---------- Product grid ---------- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+}
+
+.product-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -16px rgba(15, 42, 29, 0.3);
+}
+
+.product-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 200px;
+    background: #f5f3ef;
+}
+
+.product-icon {
+    font-size: 4.5rem;
+}
+
+.product-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background: #111827;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.product-body {
+    padding: 1rem;
+}
+
+.product-body h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+}
+
+.product-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.product-price {
+    font-weight: 700;
+}
+
+.add-btn {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.add-btn:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+/* ---------- Newsletter ---------- */
+.newsletter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem clamp(1.5rem, 4vw, 3rem);
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--green-900), var(--green-800));
+    color: #fff;
+}
+
+.newsletter h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.4rem;
+}
+
+.newsletter p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #cbd5d0;
+}
+
+.newsletter-form {
+    display: flex;
+    flex: 1 1 360px;
+    max-width: 520px;
+    gap: 0.5rem;
+}
+
+.newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.8rem 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+/* ---------- Responsive & motion ---------- */
+@media (max-width: 720px) {
+    .deal-card {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-section {
+        margin: 0.5rem;
+    }
+
+    .hero-actions .btn-primary,
+    .hero-actions .btn-secondary {
+        flex: 1 1 100%;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-primary,
+    .btn-secondary,
+    .category-card,
+    .product-card,
+    .add-btn {
+        transition: none;
+    }
+}
