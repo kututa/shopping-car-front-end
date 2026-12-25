@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Chat from './Chat';
 import './Home.css';
 
 const trustItems = [
@@ -53,6 +54,7 @@ function Home() {
     };
 
     return (
+        <>
         <div className="home-page">
             {/* Hero */}
             <section className="hero-section">
@@ -194,6 +196,8 @@ function Home() {
                 </div>
             </section>
         </div>
+        <Chat />
+        </>
     );
 }
 
