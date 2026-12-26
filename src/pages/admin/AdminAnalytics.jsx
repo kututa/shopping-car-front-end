@@ -18,6 +18,7 @@ import {
 } from 'recharts';
 
 import { getAdminAnalytics } from '../../services/adminAnalyticsService';
+import { exportAnalyticsCSV } from '../../utils/exportAnalyticsCSV';
 
 const COLORS = [
     '#2563eb',
@@ -131,6 +132,14 @@ function AdminAnalytics() {
         loadAnalytics();
     };
 
+    const handleExportCSV = () => {
+        try {
+            exportAnalyticsCSV(analytics);
+        } catch (err) {
+            setError(err.message || 'Unable to export analytics.');
+        }
+    };
+
     const overview = analytics?.salesOverview || {};
     const salesTrend = analytics?.salesTrend || [];
     const orderStatus = analytics?.orderStatus || [];
@@ -148,14 +157,25 @@ function AdminAnalytics() {
                     </p>
                 </div>
 
-                <button
-                    type="button"
-                    className="admin-refresh-button"
-                    onClick={loadAnalytics}
-                    disabled={loading}
-                >
-                    {loading ? 'Loading...' : 'Refresh'}
-                </button>
+                <div className="analytics-header-actions">
+                    <button
+                        type="button"
+                        className="analytics-export-button"
+                        onClick={handleExportCSV}
+                        disabled={!analytics || loading}
+                    >
+                        Export CSV
+                    </button>
+
+                    <button
+                        type="button"
+                        className="admin-refresh-button"
+                        onClick={loadAnalytics}
+                        disabled={loading}
+                    >
+                        {loading ? 'Loading...' : 'Refresh'}
+                    </button>
+                </div>
             </div>
 
             <form

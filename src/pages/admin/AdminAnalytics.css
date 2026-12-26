@@ -35,6 +35,31 @@
     transition: background 0.2s ease;
 }
 
+.analytics-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.analytics-export-button {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.analytics-export-button:hover {
+    background: #1d4ed8;
+}
+
+.analytics-export-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 .admin-refresh-button {
     background: #f3f4f6;
     color: #111827;
@@ -220,3 +245,74 @@
         padding: 15px;
     }
 }
+
+@media (max-width: 500px) {
+    .analytics-header-actions {
+        width: 100%;
+    }
+
+    .analytics-header-actions button {
+        flex: 1;
+    }
+}
+
+
+/* status table styling  */
+ 
+/* Order status breakdown table */
+
+.analytics-status-table {
+    grid-column: 1 / -1;
+}
+
+.analytics-status-table .admin-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--an-line);
+    border-radius: 10px;
+}
+
+.analytics-status-table .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.analytics-status-table .admin-table th {
+    padding: 12px 16px;
+    background: #f9fafb;
+    border-bottom: 1px solid var(--an-line);
+    color: var(--an-muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.analytics-status-table .admin-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f3f4f6;
+    color: var(--an-ink);
+    white-space: nowrap;
+}
+
+.analytics-status-table .admin-table td:first-child {
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.analytics-status-table .admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.analytics-status-table .admin-table tbody tr:hover td {
+    background: #f9fafb;
+}
+
+.analytics-status-table .admin-table td[colspan] {
+    color: var(--an-muted);
+    text-align: center;
+    padding: 28px 16px;
+}
+

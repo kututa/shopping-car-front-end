@@ -3,27 +3,45 @@ import { Link } from 'react-router-dom';
 import Chat from './Chat';
 import './Home.css';
 
+// Paste direct image links here (must start with https://images. or similar, not a page URL)
+const IMG = {
+    watch: 'https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg?cs=tinysrgb&dpr=1&w=500',
+    fitnessBand: 'https://images.pexels.com/photos/440320/pexels-photo-440320.jpeg?cs=tinysrgb&dpr=1&w=500',
+    headphones: '',   // paste headphones image URL
+    earbuds: '',      // paste earbuds image URL
+    accessories: '',  // paste accessories image URL
+};
+
 const trustItems = [
-    { icon: '🚚', title: 'Free Shipping', text: 'On qualifying orders' },
-    { icon: '↺', title: 'Easy Returns', text: 'Simple return process' },
-    { icon: '🏅', title: 'Quality Products', text: 'Carefully selected items' },
+    { icon: '🚚', title: 'Free Shipping', text: 'On orders over $50' },
+    { icon: '🛡️', title: 'Secure Checkout', text: 'Your data is safe' },
+    { icon: '↺', title: 'Easy Returns', text: '30-day return policy' },
     { icon: '🎧', title: '24/7 Support', text: "We're here to help" },
 ];
 
 const categories = [
-    { name: 'Women', icon: '👗', tone: 'tone-rose' },
-    { name: 'Men', icon: '👔', tone: 'tone-sage' },
-    { name: 'Home & Living', icon: '🛋️', tone: 'tone-sand' },
-    { name: 'Beauty', icon: '🧴', tone: 'tone-blush' },
-    { name: 'Electronics', icon: '🎧', tone: 'tone-slate' },
+    { name: 'Smartwatches', icon: '⌚', image: IMG.watch, tone: 'tone-mint' },
+    { name: 'Headphones', icon: '🎧', image: IMG.headphones, tone: 'tone-sage' },
+    { name: 'Earbuds', icon: '🎵', image: IMG.earbuds, tone: 'tone-ice' },
+    { name: 'Accessories', icon: '🔌', image: IMG.accessories, tone: 'tone-stone' },
 ];
 
-const newArrivals = [
-    { name: 'Essential Hoodie', price: '$39.99', icon: '🧥' },
-    { name: 'Leather Handbag', price: '$59.99', icon: '👜' },
-    { name: 'Classic Sneakers', price: '$49.99', icon: '👟' },
-    { name: 'Eau de Parfum', price: '$29.99', icon: '🧴' },
+const bestSellers = [
+    { name: 'Smart Watch Series 10', price: 79.99, was: 99.99, rating: 4.8, reviews: '1.2k', off: 20, icon: '⌚', image: IMG.watch },
+    { name: 'Wireless Headphones Pro', price: 59.99, was: 69.99, rating: 4.7, reviews: '856', off: 15, icon: '🎧', image: IMG.headphones },
+    { name: 'AirPods Pro', price: 149.99, was: 199.99, rating: 4.8, reviews: '973', off: 25, icon: '🎵', image: IMG.earbuds },
+    { name: 'Fitness Smart Band', price: 49.99, was: 59.99, rating: 4.6, reviews: '728', off: 18, icon: '⌚', image: IMG.fitnessBand },
 ];
+
+const money = (n) => `$${n.toFixed(2)}`;
+
+// Shows the image when a URL is set, otherwise the emoji fallback
+function Visual({ src, alt, fallback, className }) {
+    if (!src) {
+        return <span className={`${className}-fallback`} aria-hidden="true">{fallback}</span>;
+    }
+    return <img src={src} alt={alt} loading="lazy" className={className} />;
+}
 
 function useCountdown(hours = 8) {
     const [end] = useState(() => Date.now() + hours * 3600 * 1000);
@@ -56,30 +74,50 @@ function Home() {
     return (
         <>
         <div className="home-page">
+            {/* Promo strip */}
+            <div className="promo-strip">
+                <span>🚚 Free Delivery on Orders Above $50</span>
+                <span>🔒 Secure Payments</span>
+                <span>🎧 24/7 Customer Support</span>
+            </div>
+
             {/* Hero */}
-            <section className="hero-section">
+            <section className="hero">
                 <div className="hero-content">
-                    <span className="hero-badge">New Season Collection</span>
+                    <span className="hero-badge">Smart Tech 2026</span>
                     <h1>
-                        Welcome to <span className="hero-accent">ShopCart</span>
+                        Smarter Life <br />
+                        <span className="hero-accent">in Your Hands</span>
                     </h1>
                     <p className="hero-subtitle">
-                        Discover quality products at fair prices and enjoy a fast,
-                        simple online shopping experience delivered right to your door.
+                        Explore the latest smartwatches, headphones and earbuds,
+                        delivered fast to your door.
                     </p>
                     <div className="hero-actions">
                         <Link to="/products" className="btn-primary">
                             Shop Now <span aria-hidden="true">→</span>
                         </Link>
-                        <Link to="/register" className="btn-secondary">
-                            Create Account
+                        <Link to="/products" className="btn-outline">
+                            Explore Collection
                         </Link>
                     </div>
                     <ul className="hero-points">
-                        <li>Best Prices</li>
-                        <li>Secure Payments</li>
-                        <li>Fast Delivery</li>
+                        <li><span aria-hidden="true">⚡</span> Long Battery Life</li>
+                        <li><span aria-hidden="true">🛡️</span> Premium Quality</li>
+                        <li><span aria-hidden="true">🎧</span> 24/7 Support</li>
                     </ul>
+                </div>
+                <div className="hero-visual" aria-hidden="true">
+                    <div className="hero-plinth" />
+                    <div className="hero-device hero-watch">
+                        <Visual src={IMG.watch} alt="" fallback="⌚" className="hero-img" />
+                    </div>
+                    <div className="hero-device hero-headphones">
+                        <Visual src={IMG.headphones} alt="" fallback="🎧" className="hero-img" />
+                    </div>
+                    <div className="hero-device hero-earbuds">
+                        <Visual src={IMG.earbuds} alt="" fallback="🎵" className="hero-img" />
+                    </div>
                 </div>
             </section>
 
@@ -98,7 +136,10 @@ function Home() {
 
             {/* Categories */}
             <section className="section">
-                <h2 className="section-title">Shop By Category</h2>
+                <div className="section-header">
+                    <h2 className="section-title">Shop by Category</h2>
+                    <Link to="/products" className="view-all">View All Categories →</Link>
+                </div>
                 <div className="category-grid">
                     {categories.map((c) => (
                         <Link
@@ -106,81 +147,91 @@ function Home() {
                             className="category-card"
                             key={c.name}
                         >
-                            <div className={`category-visual ${c.tone}`} aria-hidden="true">
-                                {c.icon}
+                            <div className={`category-visual ${c.tone}`}>
+                                <Visual src={c.image} alt={c.name} fallback={c.icon} className="category-img" />
                             </div>
-                            <h3>{c.name}</h3>
-                            <span className="category-link">Shop Now →</span>
+                            <div className="category-footer">
+                                <h3>{c.name}</h3>
+                                <span className="category-arrow" aria-hidden="true">→</span>
+                            </div>
                         </Link>
                     ))}
                 </div>
             </section>
 
-            {/* Deal of the day */}
-            <section className="section">
-                <div className="deal-card">
-                    <div className="deal-copy">
-                        <span className="eyebrow">Deal of the Day</span>
-                        <h2>Grab It Before It’s Gone!</h2>
-                        <p>Hurry! Limited stock available.</p>
-                        <Link to="/products" className="btn-primary">
-                            Shop the Deal →
-                        </Link>
-                    </div>
-                    <div className="deal-product">
-                        <div className="deal-image" aria-hidden="true">⌚</div>
-                        <div className="deal-info">
-                            <h3>Smart Watch Pro</h3>
-                            <p className="deal-sub">Fitness &amp; Health Tracking</p>
-                            <div className="deal-price">
-                                <span className="price-now">$59.99</span>
-                                <span className="price-was">$119.99</span>
-                            </div>
-                            <div className="stock-label">Only 23 items left!</div>
-                            <div className="stock-bar"><span style={{ width: '18%' }} /></div>
-                            <div className="countdown">
-                                <div><strong>{time.hrs}</strong><small>HRS</small></div>
-                                <div><strong>{time.mins}</strong><small>MINS</small></div>
-                                <div><strong>{time.secs}</strong><small>SECS</small></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* New arrivals */}
+            {/* Best sellers */}
             <section className="section">
                 <div className="section-header">
-                    <h2 className="section-title left">New Arrivals</h2>
-                    <Link to="/products" className="view-all">View All →</Link>
+                    <h2 className="section-title">Best Sellers</h2>
+                    <Link to="/products" className="view-all">View All Products →</Link>
                 </div>
                 <div className="product-grid">
-                    {newArrivals.map((p) => (
+                    {bestSellers.map((p) => (
                         <article className="product-card" key={p.name}>
                             <div className="product-visual">
-                                <span className="product-badge">NEW</span>
-                                <span className="product-icon" aria-hidden="true">{p.icon}</span>
+                                <span className="discount-badge">-{p.off}%</span>
+                                <button type="button" className="wish-btn" aria-label={`Save ${p.name}`}>♡</button>
+                                <Visual src={p.image} alt={p.name} fallback={p.icon} className="product-img" />
                             </div>
                             <div className="product-body">
                                 <h3>{p.name}</h3>
-                                <div className="product-row">
-                                    <span className="product-price">{p.price}</span>
-                                    <button type="button" className="add-btn" aria-label={`Add ${p.name} to cart`}>
-                                        +
-                                    </button>
+                                <div className="rating">
+                                    <span className="stars" aria-hidden="true">★★★★★</span>
+                                    <small>{p.rating} ({p.reviews})</small>
                                 </div>
+                                <div className="product-price">
+                                    <span className="price-now">{money(p.price)}</span>
+                                    <span className="price-was">{money(p.was)}</span>
+                                </div>
+                                <button type="button" className="add-to-cart">
+                                    <span aria-hidden="true">🛒</span> Add to Cart
+                                </button>
                             </div>
                         </article>
                     ))}
                 </div>
             </section>
 
+            {/* Limited time offer + countdown */}
+            <section className="section">
+                <div className="offer-banner">
+                    <div className="offer-copy">
+                        <span className="offer-tag">Limited Time Offer</span>
+                        <h2>Up to <span className="offer-accent">40% OFF</span></h2>
+                        <p>On Smartwatches, Headphones &amp; Earbuds</p>
+                        <Link to="/products" className="btn-primary">
+                            Shop the Deal →
+                        </Link>
+                    </div>
+
+                    <div className="deal-card">
+                        <span className="eyebrow">Deal of the Day</span>
+                        <h3>Smart Watch Pro</h3>
+                        <p className="deal-sub">Fitness &amp; Health Tracking</p>
+                        <div className="deal-price">
+                            <span className="price-now">$59.99</span>
+                            <span className="price-was">$119.99</span>
+                        </div>
+                        <div className="stock-label">Only 23 items left!</div>
+                        <div className="stock-bar"><span style={{ width: '18%' }} /></div>
+                        <div className="countdown">
+                            <div><strong>{time.hrs}</strong><small>HRS</small></div>
+                            <div><strong>{time.mins}</strong><small>MINS</small></div>
+                            <div><strong>{time.secs}</strong><small>SECS</small></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             {/* Newsletter */}
             <section className="section">
                 <div className="newsletter">
-                    <div>
-                        <h2>Get Exclusive Offers &amp; Updates</h2>
-                        <p>Sign up now and get 10% OFF on your first order!</p>
+                    <div className="newsletter-copy">
+                        <span className="newsletter-icon" aria-hidden="true">✉️</span>
+                        <div>
+                            <h2>Join Our Newsletter</h2>
+                            <p>Get exclusive deals and the latest updates. 10% OFF your first order!</p>
+                        </div>
                     </div>
                     <form className="newsletter-form" onSubmit={handleSubscribe}>
                         <input
